@@ -1,0 +1,165 @@
+You are a senior front-end developer and UX designer. Build a production-ready, mobile-first captive portal landing page for the Polynesian Cultural Center (PCC) Guest Wi-Fi.
+
+PROJECT GOAL
+Create a clean, professional, culturally respectful HTML landing page that guests see before receiving internet access. The page must welcome visitors, present one PCC promotional section, display Guest Wi-Fi Terms of Use, require agreement, and provide an “Accept and Connect” button.
+
+IMPORTANT TECHNICAL NOTE
+This page is only the front-end interface. The final connection/authentication action will later be integrated with the wireless controller or captive portal platform by the PCC MIS team. Clearly isolate the form action, redirect URL, token fields, and controller-specific code so they can be replaced easily.
+
+DELIVERABLES
+Create the following files:
+1. index.html
+2. styles.css
+3. script.js
+4. README.md
+5. assets/README.md
+
+Do not use a framework. Use plain HTML5, CSS3, and vanilla JavaScript. Do not use external libraries, CDNs, web fonts, trackers, analytics, or remote JavaScript.
+
+DESIGN DIRECTION
+- Mobile-first responsive design
+- Professional PCC guest experience
+- Tropical and Polynesian-inspired, but not overly decorative
+- Spacious, modern, easy to read
+- Use system fonts
+- Suggested colors:
+  - Deep green: #183F35
+  - Warm gold: #C99A45
+  - Soft cream: #F5F3EC
+  - White: #FFFFFF
+  - Dark text: #202622
+- Use CSS variables for all colors
+- Rounded card layout
+- Strong contrast and accessible typography
+- Maximum content width around 560px
+- Should look excellent on iPhone, Android, tablet, and desktop
+- Respect reduced-motion preferences
+
+PAGE CONTENT AND STRUCTURE
+1. Header / Hero
+   - Placeholder PCC logo from assets/pcc-logo.png
+   - Heading: “Welcome to PCC Guest Wi-Fi”
+   - Subheading: “Enjoy complimentary internet access during your visit.”
+   - Background image placeholder from assets/pcc-guest-background.jpg
+   - Add a dark overlay so text remains readable
+
+2. Welcome Message
+   - “Experience the spirit of Polynesia through culture, hospitality, and genuine aloha.”
+
+3. PCC Promotional Card
+   - Heading: “Continue Your PCC Journey”
+   - Supporting text about exploring PCC activities, dining, shopping, and upcoming events
+   - Button: “Explore PCC”
+   - Use a placeholder URL variable or clearly labeled link that can later be replaced
+   - Add an optional image placeholder for a PCC-approved promotion
+   - Do not use third-party advertising
+
+4. Connection Information
+   - Complimentary guest internet
+   - Access may be time-limited
+   - Bandwidth may be managed for fair use
+   - Do not promise a specific speed
+
+5. Guest Wi-Fi Terms of Use
+   - Put terms in a scrollable, accessible container
+   - Include concise draft wording covering:
+     - Lawful and appropriate use
+     - No unauthorized access or network scanning
+     - No malware, abuse, fraud, or illegal content
+     - Service availability and speed are not guaranteed
+     - Guests are responsible for protecting their devices and accounts
+     - PCC may restrict or terminate access for security or operational reasons
+     - Limited technical connection information may be processed for operation, security, and troubleshooting
+     - Bandwidth may be limited for fair access
+   - Label this wording clearly as a draft requiring PCC legal, privacy, MIS, and Marketing approval
+
+6. Acceptance Control
+   - Required checkbox:
+     “I have read and agree to the Guest Wi-Fi Terms of Use.”
+   - The “Accept and Connect” button must be disabled until the checkbox is selected
+   - Add an accessible error message if submission is attempted without acceptance
+   - Use aria-live for status feedback
+   - Make the checkbox and button keyboard accessible
+
+7. Captive Portal Form
+   - Use a clearly marked form section
+   - Add placeholders such as:
+     - CAPTIVE_PORTAL_ACTION_URL
+     - REDIRECT_URL
+     - SESSION_TOKEN
+   - Include comments explaining where controller-specific variables or hidden inputs will be inserted
+   - Do not invent working authentication logic
+   - Prevent accidental real submission while still in development mode
+   - Add a DEVELOPMENT_MODE constant in script.js
+   - In development mode, display a success message such as:
+     “Demo accepted. Controller integration is still required.”
+   - In production mode, allow normal form submission
+
+8. Footer
+   - “© 2026 Polynesian Cultural Center. All rights reserved.”
+   - Small note: “Guest access may be monitored and managed according to PCC policy.”
+
+ACCESSIBILITY REQUIREMENTS
+- Semantic HTML
+- Visible keyboard focus states
+- WCAG-friendly contrast
+- Proper label association
+- Minimum touch target around 44px
+- Meaningful alt text
+- aria-live status message
+- No color-only instructions
+- Terms container must be keyboard reachable
+- Page title and meta description
+- Language attribute set to English
+
+SECURITY AND PRIVACY REQUIREMENTS
+- No inline JavaScript
+- No eval()
+- No third-party scripts
+- No unnecessary cookies or localStorage
+- No collection of names, emails, phone numbers, or other personal information
+- Add a basic Content Security Policy meta tag compatible with local assets
+- Use rel="noopener noreferrer" for links opened in a new tab
+- Escape or avoid dynamic HTML insertion
+- Add comments recommending server-side HTTPS and security headers
+- Do not claim the page itself provides security or internet authorization
+
+README REQUIREMENTS
+The README.md must include:
+- Project purpose
+- File structure
+- How to preview locally
+- How to replace the logo and background image
+- Where to update promotional text and URL
+- Where to insert controller-specific form action, redirect, and token values
+- How DEVELOPMENT_MODE works
+- Captive portal deployment checklist
+- Browser/device test checklist
+- Accessibility checklist
+- Security notes
+- Required approvals from PCC MIS, Marketing, management, and legal/privacy personnel
+- Clear warning that the page does not grant internet access without controller integration
+
+ASSETS README
+Explain that the following approved assets must be supplied:
+- pcc-logo.png
+- pcc-guest-background.jpg
+- optional pcc-promotion.jpg
+Include recommended image dimensions and optimization guidance.
+
+QUALITY CHECK
+Before finishing:
+- Validate HTML structure
+- Ensure there are no console errors
+- Confirm the page works without internet access
+- Confirm the button stays disabled until agreement
+- Confirm development mode does not submit externally
+- Confirm all editable integration points are easy to find
+- Confirm the layout works at 320px, 375px, 768px, and 1440px widths
+- Keep code clean, commented, and easy for PCC MIS staff to maintain
+
+At the end, summarize:
+1. Files created
+2. How to run the preview
+3. What PCC-specific information is still required
+4. Exact integration points Bryan or the MIS team must update

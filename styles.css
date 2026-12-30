@@ -1,0 +1,941 @@
+/* ==========================================================================
+   PCC Guest Wi-Fi — Captive Portal Landing Page
+   Plain CSS3. No frameworks, no external fonts, no CDNs.
+   ========================================================================== */
+
+/* -----------------------------
+   Design tokens
+   ----------------------------- */
+:root {
+  --color-deep-green: #183F35;
+  --color-warm-gold: #C99A45;
+  --color-soft-cream: #F5F3EC;
+  --color-white: #FFFFFF;
+  --color-dark-text: #202622;
+
+  /* Derived tones */
+  --color-green-dark: #102A24;
+  --color-gold-dark: #A87F35;
+  --color-border: #E1DCCB;
+  --color-error: #B3261E;
+  --color-success: #2E5E3E;
+
+  --font-system:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    "Helvetica Neue", sans-serif;
+
+  --content-max-width: 560px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 2px 10px rgba(24, 63, 53, 0.08), 0 1px 2px rgba(24, 63, 53, 0.06);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --focus-ring: 3px solid var(--color-warm-gold);
+}
+
+/* -----------------------------
+   Reset / base
+   ----------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-system);
+  color: var(--color-dark-text);
+  background-color: var(--color-soft-cream);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding-left: 1.1em;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* -----------------------------
+   Accessibility helpers
+   ----------------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-white);
+  color: var(--color-deep-green);
+  padding: var(--space-3) var(--space-4);
+  z-index: 100;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* -----------------------------
+   Hero header
+   ----------------------------- */
+.hero {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--color-deep-green);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  /* Replace background-image with assets/pcc-guest-background.jpg once supplied */
+  background-image: url("assets/pcc-guest-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-deep-green);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 42, 36, 0.55) 0%,
+    rgba(16, 42, 36, 0.75) 60%,
+    rgba(16, 42, 36, 0.92) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-6);
+  text-align: center;
+  color: var(--color-white);
+}
+
+.hero__logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--color-white);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-card);
+  object-fit: contain;
+}
+
+.hero__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+}
+
+.hero__subtitle {
+  font-size: 1rem;
+  color: var(--color-soft-cream);
+  max-width: 40ch;
+  margin: 0 auto;
+}
+
+/* -----------------------------
+   Language switcher
+   ----------------------------- */
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.lang-switch__btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-soft-cream);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: var(--space-2) var(--space-4);
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-switch__btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.lang-switch__btn[aria-pressed="true"] {
+  background-color: var(--color-warm-gold);
+  border-color: var(--color-warm-gold);
+  color: var(--color-deep-green);
+}
+
+/* Second copy of the switcher, used inside the Terms dialog (light
+   background) — the default styling above assumes the dark hero. */
+.lang-switch--dialog {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  justify-content: flex-start;
+}
+
+.lang-switch--dialog .lang-switch__btn {
+  color: var(--color-deep-green);
+  background-color: var(--color-soft-cream);
+  border-color: var(--color-border);
+}
+
+.lang-switch--dialog .lang-switch__btn:hover {
+  background-color: #ECE6D4;
+}
+
+.lang-switch--dialog .lang-switch__btn[aria-pressed="true"] {
+  background-color: var(--color-warm-gold);
+  border-color: var(--color-warm-gold);
+  color: var(--color-deep-green);
+}
+
+/* -----------------------------
+   Page layout
+   ----------------------------- */
+.page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.welcome {
+  text-align: center;
+  padding: 0 var(--space-2);
+}
+
+.welcome__text {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-deep-green);
+}
+
+/* -----------------------------
+   Card
+   ----------------------------- */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+}
+
+.card__heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-deep-green);
+  margin-bottom: var(--space-3);
+}
+
+.card__text {
+  margin-bottom: var(--space-4);
+  color: var(--color-dark-text);
+}
+
+/* -----------------------------
+   Promo card
+   ----------------------------- */
+.promo__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  background-color: var(--color-soft-cream);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* -----------------------------
+   Plan Your Visit — quick links
+   ----------------------------- */
+.quicklinks__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.quicklinks__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-soft-cream);
+  border: 1px solid var(--color-border);
+  color: var(--color-deep-green);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quicklinks__link:hover,
+.quicklinks__link:focus-visible {
+  background-color: var(--color-warm-gold);
+  border-color: var(--color-warm-gold);
+  color: var(--color-deep-green);
+}
+
+.quicklinks__contact {
+  font-size: 0.9rem;
+  color: var(--color-dark-text);
+}
+
+.quicklinks__contact a {
+  color: var(--color-deep-green);
+  font-weight: 600;
+}
+
+/* -----------------------------
+   Connection info list
+   ----------------------------- */
+.info__list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.info__list li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.info__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-warm-gold);
+}
+
+/* -----------------------------
+   Terms of use
+   ----------------------------- */
+.terms__draft-flag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  background: #FBF3E1;
+  border: 1px solid var(--color-warm-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.terms__translation-flag {
+  color: var(--color-green-dark);
+  background: #E9F1EE;
+  border-color: var(--color-deep-green);
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.terms__scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background: var(--color-soft-cream);
+}
+
+.terms__scroll:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.terms__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 0.92rem;
+  color: var(--color-dark-text);
+}
+
+.terms__text li::marker {
+  color: var(--color-warm-gold);
+  font-weight: 700;
+}
+
+/* -----------------------------
+   Connected / session-timer panel
+   ----------------------------- */
+.connected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.connected[hidden] {
+  display: none;
+}
+
+.connected__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+.connected__heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-deep-green);
+}
+
+.connected__text {
+  color: var(--color-dark-text);
+  margin-bottom: var(--space-3);
+}
+
+.connected__timer {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.connected__timer[hidden] {
+  display: none;
+}
+
+.connected__bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--color-soft-cream);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.connected__bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-warm-gold);
+  border-radius: 999px;
+  transition: width 1s linear, background-color 0.3s ease;
+}
+
+.connected__bar-fill[data-warning="true"] {
+  background-color: var(--color-error);
+}
+
+.connected__readout {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-deep-green);
+}
+
+.connected__note {
+  font-size: 0.85rem;
+  color: var(--color-dark-text);
+  opacity: 0.8;
+}
+
+.connected__app-link {
+  margin-bottom: var(--space-2);
+}
+
+.connected__redirect {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-dark-text);
+  opacity: 0.85;
+  margin-bottom: var(--space-4);
+}
+
+.connected__redirect[hidden] {
+  display: none;
+}
+
+.connected__redirect-btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-deep-green);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--space-2);
+}
+
+/* -----------------------------
+   Follow & review links
+   ----------------------------- */
+.social {
+  width: 100%;
+  padding-top: var(--space-4);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.social__heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-deep-green);
+}
+
+.social__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.social__group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-dark-text);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.social__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-soft-cream);
+  border: 1px solid var(--color-border);
+  color: var(--color-deep-green);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.social__link:hover,
+.social__link:focus-visible {
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.social__link--facebook:hover,
+.social__link--facebook:focus-visible {
+  background-color: #0866FF;
+}
+
+.social__link--instagram:hover,
+.social__link--instagram:focus-visible {
+  background-color: #D6249F;
+}
+
+.social__link--x:hover,
+.social__link--x:focus-visible {
+  background-color: #000000;
+}
+
+.social__link--google:hover,
+.social__link--google:focus-visible {
+  background-color: #4285F4;
+}
+
+.social__link--tripadvisor:hover,
+.social__link--tripadvisor:focus-visible {
+  background-color: #00A67E;
+}
+
+.social__link--yelp:hover,
+.social__link--yelp:focus-visible {
+  background-color: #FF1A1A;
+}
+
+.social__link--trustpilot:hover,
+.social__link--trustpilot:focus-visible {
+  background-color: #00B67A;
+}
+
+.connected__expired {
+  color: var(--color-error);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+
+.connected__expired[hidden] {
+  display: none;
+}
+
+/* -----------------------------
+   Pre-connect prompt (opens the Terms dialog)
+   ----------------------------- */
+.connect-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.connect-prompt[hidden] {
+  display: none;
+}
+
+.connect-prompt__text {
+  color: var(--color-dark-text);
+}
+
+/* -----------------------------
+   Terms of Use dialog
+   ----------------------------- */
+.terms-dialog {
+  width: 92vw;
+  max-width: 480px;
+  max-height: 85vh;
+  padding: var(--space-5);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  color: var(--color-dark-text);
+  overflow-y: auto;
+}
+
+.terms-dialog::backdrop {
+  background: rgba(16, 42, 36, 0.65);
+}
+
+.terms-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.terms-dialog__header .card__heading {
+  margin-bottom: 0;
+}
+
+.terms-dialog__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-soft-cream);
+  color: var(--color-deep-green);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.terms-dialog__close:hover,
+.terms-dialog__close:focus-visible {
+  background-color: var(--color-warm-gold);
+}
+
+/* -----------------------------
+   Connect / acceptance form
+   ----------------------------- */
+.connect__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.connect__agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.connect__checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  margin-top: 2px;
+  accent-color: var(--color-deep-green);
+  cursor: pointer;
+}
+
+.connect__label {
+  font-size: 0.98rem;
+  cursor: pointer;
+  padding-top: 2px;
+}
+
+.connect__error {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: calc(-1 * var(--space-2));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.connect__error[hidden] {
+  display: none;
+}
+
+.connect__error::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.connect__status {
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.connect__status[data-state="success"] {
+  color: var(--color-success);
+}
+
+/* -----------------------------
+   Buttons
+   ----------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button--primary {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-green-dark);
+}
+
+.button--primary:disabled {
+  background-color: #A9B5B0;
+  color: var(--color-white);
+  cursor: not-allowed;
+}
+
+.button--secondary {
+  background-color: var(--color-white);
+  color: var(--color-deep-green);
+  border-color: var(--color-deep-green);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-soft-cream);
+}
+
+/* -----------------------------
+   Footer
+   ----------------------------- */
+.site-footer {
+  text-align: center;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+  color: var(--color-dark-text);
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.site-footer__note {
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+}
+
+.site-footer__links {
+  margin-top: var(--space-3);
+  font-size: 0.8rem;
+}
+
+.site-footer__links a {
+  color: var(--color-dark-text);
+  text-decoration: underline;
+}
+
+/* -----------------------------
+   Responsive breakpoints
+   ----------------------------- */
+@media (min-width: 480px) {
+  .hero {
+    min-height: 380px;
+  }
+
+  .hero__title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .hero__logo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .hero__title {
+    font-size: 2.1rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .quicklinks__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+
+  .terms__scroll {
+    max-height: 340px;
+  }
+
+  .terms-dialog {
+    padding: var(--space-6);
+  }
+
+  .button {
+    width: auto;
+  }
+
+  .connect__form .button {
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: var(--space-6);
+  }
+}
+
+/* -----------------------------
+   Reduced motion
+   ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
